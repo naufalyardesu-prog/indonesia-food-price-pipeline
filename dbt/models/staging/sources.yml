@@ -1,0 +1,9 @@
+version: 2
+
+sources:
+  - name: staging
+    description: "Tabel yang diisi loader Python dari Parquet silver"
+    schema: staging
+    tables:
+      - name: stg_daily_price
+        description: "Harga harian per provinsi x komoditas x level, partisi per bulan"

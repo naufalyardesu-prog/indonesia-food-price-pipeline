@@ -1,0 +1,42 @@
+commodity_id,commodity_name,price_level_id,unit,commodity_group
+13,Ayam Ras Pedaging (Hidup),1,kg,ayam_ras_pedaging_hidup
+9,Bawang Merah,1,kg,bawang_merah
+30,Bawang Merah,3,kg,bawang_merah
+31,Bawang Putih Bonggol,3,kg,bawang_putih_bonggol
+166,Beras Khusus (Lokal),3,kg,beras_khusus_lokal
+5,Beras Medium Penggilingan,1,kg,beras_medium
+28,Beras Medium,3,kg,beras_medium
+165,Beras Medium Non SPHP,3,kg,beras_medium_non_sphp
+6,Beras Premium Penggilingan,1,kg,beras_premium
+27,Beras Premium,3,kg,beras_premium
+109,Beras SPHP,3,kg,beras_sphp
+125,Cabai Merah Besar,1,kg,cabai_merah_besar
+126,Cabai Merah Besar,3,kg,cabai_merah_besar
+10,Cabai Merah Keriting,1,kg,cabai_merah_keriting
+32,Cabai Merah Keriting,3,kg,cabai_merah_keriting
+11,Cabai Rawit Merah,1,kg,cabai_rawit_merah
+33,Cabai Rawit Merah,3,kg,cabai_rawit_merah
+35,Daging Ayam Ras,3,kg,daging_ayam_ras
+149,Daging Kerbau Beku (Impor Luar Negeri),3,kg,daging_kerbau_beku_impor_luar_negeri
+152,Daging Kerbau Segar (Lokal),3,kg,daging_kerbau_segar_lokal
+34,Daging Sapi Murni,3,kg,daging_sapi_murni
+107,Garam Konsumsi,3,kg,garam_konsumsi
+4,GKG Tingkat Penggilingan,1,kg,gkg_tingkat_penggilingan
+2,GKP Tingkat Petani,1,kg,gkp_tingkat_petani
+148,Gula Konsumsi di Petani/Pabrik Gula,1,kg,gula_konsumsi
+37,Gula Konsumsi,3,kg,gula_konsumsi
+106,Ikan Bandeng,3,kg,ikan_bandeng
+104,Ikan Kembung,3,kg,ikan_kembung
+105,Ikan Tongkol,3,kg,ikan_tongkol
+7,Jagung Pipilan Kering,1,kg,jagung_pipilan_kering
+102,Jagung Tk Peternak,3,kg,jagung_tk_peternak
+29,Kedelai Biji Kering (Impor),3,kg,kedelai_biji_kering_impor
+8,Kedelai Biji Kering (Lokal),1,kg,kedelai_biji_kering_lokal
+101,Minyak Goreng Curah,3,liter,minyak_goreng_curah
+38,Minyak Goreng Kemasan,3,liter,minyak_goreng_kemasan
+127,Minyakita,3,liter,minyakita
+12,Sapi (Hidup),1,kg,sapi_hidup
+14,Telur Ayam Ras,1,kg,telur_ayam_ras
+36,Telur Ayam Ras,3,kg,telur_ayam_ras
+40,Tepung Terigu (Curah),3,kg,tepung_terigu_curah
+108,Tepung Terigu Kemasan,3,kg,tepung_terigu_kemasan
