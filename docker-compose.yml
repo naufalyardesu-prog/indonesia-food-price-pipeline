@@ -11,6 +11,10 @@ x-airflow-common: &airflow-common
     AIRFLOW__WEBSERVER__WORKERS: "2"
     AIRFLOW__SCHEDULER__MIN_FILE_PROCESS_INTERVAL: "60"
     PYTHONPATH: /opt/airflow
+    # dbt di dalam Docker: alamat warehouse lewat jaringan Docker
+    DBT_HOST: warehouse
+    DBT_PORT: "5432"
+    DBT_PROFILES_DIR: /opt/airflow/dbt
   volumes:
     - ./dags:/opt/airflow/dags
     - ./src:/opt/airflow/src
