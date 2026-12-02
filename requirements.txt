@@ -1,3 +1,4 @@
-pyspark
-requests
-tenacity
+# Versi dikunci sesuai yang sudah diuji di pipeline (Airflow 2.10.5, Python 3.11)
+pyspark==3.5.4
+requests==2.32.3
+tenacity==9.0.0

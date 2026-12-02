@@ -1,7 +1,8 @@
-"""DAG harian: ambil harga pangan dari API Panel Harga, bersihkan dengan Spark, muat ke warehouse.
+"""DAG harian: ambil harga pangan dari API Panel Harga, bersihkan dengan Spark, muat ke warehouse, modelkan dengan dbt.
 
 Run pukul 06.00 WIB memproses data kemarin (awal data interval, dalam WIB):
-extract_prices -> transform_silver -> load_staging
+extract_prices -> transform_silver -> load_staging -> dbt_build
+(dbt build: seed, model dim/fact/mart, dan 26 data test)
 """
 from datetime import timedelta
 

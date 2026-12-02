@@ -77,7 +77,7 @@ def dapatkan_daftar_komoditas(level_id: int, tanggal: str, folder_data: str) -> 
 
 
 def ekstrak_satu_tanggal(tanggal: str, folder_data: str = "/opt/airflow/data") -> dict:
-    """Ambil harga semua komoditas di ketiga level untuk satu tanggal, simpan ke bronze."""
+    """Ambil harga semua komoditas di level produsen dan konsumen untuk satu tanggal, simpan ke bronze."""
     ringkasan = {"berhasil": 0, "dilewati": 0, "gagal": []}
 
     for level_id, nama_level in LEVEL_HARGA.items():
