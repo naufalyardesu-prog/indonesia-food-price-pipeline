@@ -6,6 +6,7 @@ extract_prices -> transform_silver -> load_staging
 from datetime import timedelta
 
 import pendulum
+from airflow.operators.bash import BashOperator
 from airflow.decorators import dag, task
 
 TZ = "Asia/Jakarta"
@@ -62,7 +63,17 @@ def food_price_daily():
 
         return muat_tanggal(tanggal_wib(data_interval_start))
 
-    extract_prices() >> transform_silver() >> load_staging()
+    dbt_build = BashOperator(
+        task_id="dbt_build",
+        bash_command=(
+            "cd /opt/airflow/dbt && "
+            "/home/airflow/dbt_venv/bin/dbt build "
+            "--target-path /tmp/dbt_target --log-path /tmp/dbt_logs"
+        ),
+        execution_timeout=timedelta(minutes=15),
+    )
+
+    extract_prices() >> transform_silver() >> load_staging() >> dbt_build
 
 
 food_price_daily()
