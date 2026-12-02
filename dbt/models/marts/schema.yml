@@ -1,0 +1,66 @@
+version: 2
+
+models:
+  - name: dim_commodity
+    columns:
+      - name: commodity_id
+        data_tests: [unique, not_null]
+      - name: commodity_group
+        data_tests: [not_null]
+
+  - name: dim_province
+    columns:
+      - name: province_id
+        data_tests: [unique, not_null]
+
+  - name: dim_date
+    columns:
+      - name: date_key
+        data_tests: [unique, not_null]
+
+  - name: dim_price_level
+    columns:
+      - name: price_level_id
+        data_tests:
+          - unique
+          - accepted_values:
+              arguments:
+                values: [1, 3]
+
+  - name: fact_daily_price
+    columns:
+      - name: date_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('dim_date'), field: date_key}
+      - name: province_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('dim_province'), field: province_id}
+      - name: commodity_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('dim_commodity'), field: commodity_id}
+      - name: price_level_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('dim_price_level'), field: price_level_id}
+      - name: price_idr
+        data_tests: [not_null]
+
+  - name: mart_price_vs_policy
+    columns:
+      - name: posisi_harga
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['di bawah acuan', 'dalam rentang', 'di atas acuan']
+      - name: status_api
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['Aman', 'Waspada', 'Intervensi']
