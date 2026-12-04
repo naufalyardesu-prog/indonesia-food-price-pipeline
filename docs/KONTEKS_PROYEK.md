@@ -71,7 +71,7 @@ mart margin 5.826, mart price_vs_policy 37.311, margin negatif 790 (warning).
 | Bronze | folder per hari | append-only, skip file yang ada | bukti asli API, bisa resume |
 | Silver | folder per hari | overwrite per partisi | idempoten |
 | Staging | tabel per **bulan** | delete-insert per tanggal, 1 transaksi | idempoten; partisi Postgres = tabel fisik, per hari terlalu banyak tabel |
-| fact | — (index date_key; commodity+province) | dbt incremental, delete+insert, **lookback 3 hari** | hemat, tangkap revisi |
+| fact | — (index date_key; commodity+province) | dbt incremental, delete+insert, **lookback 3 hari** | hemat, tangkap data yang terlambat masuk (run gagal yang diulang); revisi API pada tanggal lama tidak tertangkap karena bronze melewati file yang sudah ada |
 | dim | — | table (full refresh), SCD Type 1 | kecil |
 | ref_price_policy | — | table, **SCD Type 2 diturunkan dari histori staging** | API mengirim acuan harian → riwayat bisa dibangun ulang (lebih baik dari dbt snapshot) |
 | mart | — | table | dibangun ulang dari fact + dim |

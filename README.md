@@ -87,7 +87,7 @@ berbasis baris, sehingga untuk ratusan juta baris warehouse kolumnar lebih tepat
 
 | Tabel | Isi | Strategi |
 |---|---|---|
-| `fact_daily_price` | Harga harian | Incremental, delete+insert, lookback 3 hari untuk menangkap revisi |
+| `fact_daily_price` | Harga harian | Incremental, delete+insert, lookback 3 hari untuk menangkap data yang terlambat masuk (mis. run gagal yang dijalankan ulang) |
 | `dim_province` | Nama, kode ISO 3166-2, koordinat | Full refresh (SCD Type 1) |
 | `dim_commodity` | Nama, satuan, **`commodity_group`** | Dari seed CSV (SCD Type 1) |
 | `dim_date` | Hari, minggu, bulan, akhir pekan | Dibuat dengan `generate_series` |
